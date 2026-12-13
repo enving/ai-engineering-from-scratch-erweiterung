@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+name: flood-risk-train-v2
+command: |
+  ls -la code/
+  cp -r code/* ./
+  pip install -r requirements.txt
+  python data_gen.py
+  python model.py
+compute: azureml:my-notebook-vm
+environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
+inputs:
+  code:
+    path: azureml:flood-risk-data:1
+    mode: download

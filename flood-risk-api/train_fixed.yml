@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+name: flood-risk-train-fixed
+command: |
+  echo "Downloading data..."
+  az ml data download -n flood-risk-data -v 1 -t . || echo "Manual download"
+  ls -la
+  echo "Installing dependencies..."
+  pip install -r requirements.txt
+  echo "Generating data..."
+  python data_gen.py
+  echo "Training model..."
+  python model.py
+compute: azureml:my-notebook-vm
+environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest

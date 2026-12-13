@@ -1,0 +1,13 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+name: flood-risk-zip-train
+command: |
+  cd /tmp
+  curl -L -o flood-risk.zip "https://github.com/enving/ai-engineering-from-scratch-erweiterung/archive/refs/heads/my-progress.zip"
+  unzip -o flood-risk.zip
+  cd ai-engineering-from-scratch-erweiterung-my-progress/flood-risk-api
+  pip install -r requirements.txt
+  python data_gen.py
+  python model.py
+compute: azureml:my-notebook-vm
+environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest

@@ -1,0 +1,18 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+name: flood-risk-train-v3
+command: |
+  echo "Current dir: $(pwd)"
+  echo "Looking for files..."
+  find . -name "*.py" -type f 2>/dev/null | head -20
+  echo "Listing root..."
+  ls -la
+  echo "Listing inputs..."
+  ls -la .input_data/ 2>/dev/null || echo "No .input_data"
+  ls -la inputs/ 2>/dev/null || echo "No inputs"
+compute: azureml:my-notebook-vm
+environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
+inputs:
+  code:
+    path: azureml:flood-risk-data:1
+    mode: download

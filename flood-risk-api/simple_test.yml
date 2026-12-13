@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+name: flood-train-simple
+command: "echo 'Hello!' && pwd && python3 --version"
+compute: azureml:my-notebook-vm
+environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
